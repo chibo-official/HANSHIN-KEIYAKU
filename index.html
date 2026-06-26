@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>営業委託契約まとめ｜チボウズキッチン 阪神梅田本店</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --burgundy: #8B1A1A;
+    --burgundy-light: #A52020;
+    --gold: #C9A84C;
+    --cream: #FAF7F2;
+    --cream-dark: #F0EBE1;
+    --text: #1E1209;
+    --text-muted: #6B5B4E;
+    --border: #DDD4C4;
+    --highlight: #FFF3CD;
+    --highlight-border: #C9A84C;
+    --match-bg: #FFE066;
+  }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* ── ヘッダー ── */
+  header {
+    background: var(--burgundy);
+    color: #fff;
+    padding: 20px 32px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  header .header-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  header h1 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    flex: 1;
+    min-width: 200px;
+  }
+  header .subtitle {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── 検索 ── */
+  .search-wrap {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #searchInput {
+    flex: 1;
+    min-width: 220px;
+    padding: 8px 14px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  #searchInput::placeholder { color: rgba(255,255,255,0.55); }
+  #searchInput:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.18);
+  }
+  #searchCount {
+    font-size: 12px;
+    color: var(--gold);
+    white-space: nowrap;
+    min-width: 80px;
+  }
+  .btn-clear {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.8);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.15s;
+  }
+  .btn-clear:hover { background: rgba(255,255,255,0.15); }
+
+  /* ── レイアウト ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 24px 60px;
+  }
+
+  /* ── チェックポイントバナー ── */
+  .banner {
+    background: var(--burgundy);
+    color: #fff;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .banner h2 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .kv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+  }
+  .kv-item {
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 8px 12px;
+    border-left: 3px solid var(--gold);
+  }
+  .kv-label { font-size: 10px; color: rgba(255,255,255,0.65); margin-bottom: 2px; }
+  .kv-value { font-size: 13px; font-weight: 700; color: #fff; }
+
+  /* ── セクション ── */
+  .section {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--cream-dark);
+    border-bottom: 2px solid var(--burgundy);
+    padding: 10px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .section-header:hover { background: #E8E0D4; }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--burgundy);
+    letter-spacing: 0.04em;
+  }
+  .section-toggle {
+    font-size: 18px;
+    color: var(--burgundy);
+    line-height: 1;
+    transition: transform 0.2s;
+  }
+  .section.collapsed .section-toggle { transform: rotate(-90deg); }
+  .section-body {
+    padding: 16px;
+    display: block;
+  }
+  .section.collapsed .section-body { display: none; }
+
+  /* ── サブセクション ── */
+  .subsection { margin-bottom: 16px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .subsection-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--burgundy);
+    border-left: 3px solid var(--gold);
+    padding-left: 8px;
+    margin-bottom: 8px;
+  }
+
+  /* ── テーブル ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  th {
+    background: var(--cream-dark);
+    color: var(--text);
+    font-weight: 700;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    text-align: left;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  td {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: var(--cream); }
+
+  /* 負担者バッジ */
+  .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-chibo { background: #FDE8E8; color: #8B1A1A; }
+  .badge-hanshin { background: #E8EEF8; color: #1A3A8B; }
+  .badge-both { background: #EEF8E8; color: #1A6B1A; }
+  .badge-none { background: #F0F0F0; color: #666; }
+
+  /* ── 注意ボックス ── */
+  .alert {
+    background: #FFF8E6;
+    border: 1px solid var(--gold);
+    border-left: 4px solid var(--gold);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+  .alert strong { color: var(--burgundy); }
+
+  /* ── 条文リスト ── */
+  .clause-list { list-style: none; }
+  .clause-list li {
+    padding: 5px 0 5px 16px;
+    border-bottom: 1px dashed var(--border);
+    position: relative;
+    font-size: 12px;
+  }
+  .clause-list li:last-child { border-bottom: none; }
+  .clause-list li::before {
+    content: '▸';
+    color: var(--burgundy);
+    position: absolute;
+    left: 0;
+    font-size: 10px;
+    top: 7px;
+  }
+  .clause-num {
+    display: inline-block;
+    background: var(--burgundy);
+    color: #fff;
+    font-size: 10px;
+    padding: 0 5px;
+    border-radius: 2px;
+    margin-right: 5px;
+    font-weight: 700;
+  }
+
+  /* ── ハイライト ── */
+  mark {
+    background: var(--match-bg);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+
+  /* ── 非表示（検索フィルタ） ── */
+  .hidden { display: none !important; }
+
+  /* ── フッター ── */
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    padding: 20px;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 14px 16px 12px; }
+    .container { padding: 16px 12px 40px; }
+    .kv-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>営業委託契約まとめ｜チボウズキッチン 阪神梅田本店 9F</h1>
+      <div class="subtitle">甲：株式会社阪急阪神百貨店　／　乙：千房株式会社</div>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="キーワードで検索（例：解約、費用、個人情報）" oninput="doSearch()">
+    <span id="searchCount"></span>
+    <button class="btn-clear" onclick="clearSearch()">クリア</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ▼ キーポイントバナー -->
+  <div class="banner">
+    <h2>◆ 実務上の主要チェックポイント</h2>
+    <div class="kv-grid">
+      <div class="kv-item"><div class="kv-label">開業日（契約開始）</div><div class="kv-value">2026年7月15日</div></div>
+      <div class="kv-item"><div class="kv-label">最終契約終了日</div><div class="kv-value">2030年3月31日</div></div>
+      <div class="kv-item"><div class="kv-label">委託対価（千房受取率）</div><div class="kv-value">売上（税抜）の 84%</div></div>
+      <div class="kv-item"><div class="kv-label">手数料率（阪急阪神取り分）</div><div class="kv-value">売上の 16%</div></div>
+      <div class="kv-item"><div class="kv-label">対価受取サイクル</div><div class="kv-value">月末締め・翌月15日払い</div></div>
+      <div class="kv-item"><div class="kv-label">中途解約通知期限</div><div class="kv-value">3ヶ月前（書面）</div></div>
+      <div class="kv-item"><div class="kv-label">売場変更通知（阪急→千房）</div><div class="kv-value">原則3ヶ月前</div></div>
+      <div class="kv-item"><div class="kv-label">売場責任者交替通知</div><div class="kv-value">1ヶ月前</div></div>
+      <div class="kv-item"><div class="kv-label">内装工事費用</div><div class="kv-value">全額 千房負担</div></div>
+      <div class="kv-item"><div class="kv-label">損害保険（千房義務）</div><div class="kv-value">PL保険含む加入必須</div></div>
+    </div>
+  </div>
+
+  <!-- ▼ セクション1：基本情報 -->
+  <div class="section" id="s1">
+    <div class="section-header" onclick="toggleSection('s1')">
+      <span class="section-title">Ⅰ. 基本情報・契約概要</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="subsection-title">本件売場</div>
+        <table>
+          <tr><th>項目</th><th>内容</th></tr>
+          <tr><td>店名</td><td>阪神梅田本店</td></tr>
+          <tr><td>売場名</td><td>9Fレストラン</td></tr>
+          <tr><td>ブランド名・ショップ名</td><td>チボウズキッチン</td></tr>
+        </table>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">契約期間</div>
+        <table>
+          <tr><th>項目</th><th>内容</th></tr>
+          <tr><td>有効期間</td><td>2026年7月15日〜2028年3月31日</td></tr>
+          <tr><td>自動更新</td><td>期間満了3ヶ月前に意思表示なければ1年間更新</td></tr>
+          <tr><td>最終終了日</td><td><strong>2030年3月31日</strong>（更新なし。再契約は妨げない）</td></tr>
+          <tr><td>中途解約</td><td>3ヶ月前の書面通知で可能（双方）</td></tr>
+        </table>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">契約の性質（第3条）</div>
+        <ul class="clause-list">
+          <li>本契約は<strong>賃貸借契約ではない</strong>ことを双方が相互に確認</li>
+          <li>千房は阪急阪神百貨店の<strong>営業方針に従い、指揮監督のもとで誠実に</strong>委託業務を行う義務を負う</li>
+          <li>本契約は個々の委託業務に<strong>共通して適用</strong>される基本契約</li>
+          <li>本取引条件契約書の規定と基本契約書に相違が生じた場合は<strong>取引条件契約書が優先</strong>適用</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼ セクション2：売上・対価・支払 -->
+  <div class="section" id="s2">
+    <div class="section-header" onclick="toggleSection('s2')">
+      <span class="section-title">Ⅱ. 売上・対価・支払条件</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="subsection-title">売上代金の帰属（第6条）</div>
+        <ul class="clause-list">
+          <li>本件サービスによる売上代金および消費税等は<strong>阪急阪神百貨店に帰属</strong></li>
+          <li>千房はすべての売上を阪急阪神百貨店<strong>指定レジスターに収納</strong>する義務あり</li>
+          <li>売上の範囲：現金・商品券・クレジットカード・クーポン・売掛その他一切（配送料・消費税は除く）</li>
+          <li>売上情報等の所有権は<strong>阪急阪神百貨店に帰属</strong>し、千房は承認を得たうえで閲覧・利用可</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">委託対価（別紙2）</div>
+        <table>
+          <tr><th>項目</th><th>内容</th></tr>
+          <tr><td>千房の受取率</td><td><strong>サービス売上高（税抜）の 84.00%</strong></td></tr>
+          <tr><td>阪急阪神百貨店手数料率</td><td><strong>売上の 16%</strong></td></tr>
+          <tr><td>リベート</td><td>記載なし</td></tr>
+          <tr><td>最低保証売上額</td><td>記載なし</td></tr>
+        </table>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">支払条件（第8条）</div>
+        <ul class="clause-list">
+          <li>毎月<strong>末日締め・翌月15日払い</strong>（金融機関休業日の場合は翌営業日）</li>
+          <li>振込先：千房指定の金融機関口座</li>
+          <li><strong>振込手数料は千房負担</strong></li>
+          <li>阪急阪神百貨店は千房に対し金銭債権がある場合、弁済期の到来・未到来を問わず<strong>委託対価と相殺可能</strong></li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">値引き・ポイント負担区分（別紙3）</div>
+        <table>
+          <tr><th>項目</th><th>千房負担</th><th>阪急阪神百貨店負担</th></tr>
+          <tr><td>カード値引き（値引率1%まで）</td><td>50%</td><td>50%</td></tr>
+          <tr><td>ポイントカード（付与率1%まで）</td><td>50%</td><td>50%</td></tr>
+          <tr><td>従業員販売値引き</td><td colspan="2">率未記入（別途取り決め）</td></tr>
+          <tr><td>クーポンその他値引き</td><td colspan="2">率未記入（別途取り決め）</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼ セクション3：売場運営 -->
+  <div class="section" id="s3">
+    <div class="section-header" onclick="toggleSection('s3')">
+      <span class="section-title">Ⅲ. 売場運営・設備・営業活動</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="subsection-title">本件売場の運営（第4条）</div>
+        <ul class="clause-list">
+          <li>設備・内装等の工事費用は<strong>千房負担が原則</strong>（管理・修繕・原状回復費用も同様）</li>
+          <li>千房が借用した設備・内装を故意・過失で破損または著しく消耗させた場合、<strong>千房費用で速やかに修復</strong></li>
+          <li>委託業務に必要な什器・備品は<strong>千房が費用負担</strong>し持ち込み・設置</li>
+          <li>商品の販促効果を維持しつつ、阪急阪神百貨店店舗全体の<strong>統一感を維持する努力義務</strong>あり</li>
+          <li>千房は本件売場における<strong>独占的・排他的な営業権を持たない</strong></li>
+          <li>書面による承諾なく本件売場を本店登記・訪問販売・通信販売等に利用することは<strong>禁止</strong></li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">売場変更・閉鎖（第5条）</div>
+        <ul class="clause-list">
+          <li>阪急阪神百貨店は営業方針変更・売場配置見直し・改装・催事・売上状況等の事情により、売場の<strong>拡張・縮小・移転・閉鎖</strong>を実施できる</li>
+          <li>原則として計画実施の<strong>3ヶ月前までに</strong>千房へ通知</li>
+          <li>千房は阪急阪神百貨店の最終決定に<strong>異議なく応じる義務</strong>あり</li>
+          <li>変更により生じる費用負担は<strong>協議のうえ取り決め</strong></li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">営業活動（取引条件契約書 第4条）</div>
+        <ul class="clause-list">
+          <li>POPなど店頭装飾物・プライスカードは<strong>阪急阪神百貨店が定めるルール</strong>に従う</li>
+          <li>DM送付・メール配信・雑誌告知・優待販売・ポイントカード等施策は<strong>事前承認が必要</strong>（費用は原則千房負担）</li>
+          <li>阪急阪神百貨店が定める優待販売・ポイントカード等の顧客優待施策を<strong>実施する義務</strong>あり</li>
+          <li>情報通信機器・レジスター等の持ち込みは<strong>事前承認が必要</strong></li>
+          <li>火器・電機器具・天かす処理が必要な場合は特に<strong>火災防止の売場運営</strong>を実施し、派遣従業員への周知徹底義務あり</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">月次計画（取引条件契約書 第9条）</div>
+        <ul class="clause-list">
+          <li>千房は<strong>商品展開・販売促進計画を含む月次計画</strong>を事前に阪急阪神百貨店へ提出</li>
+          <li>阪急阪神百貨店は遂行状況を検証し、内容の修正・変更等について随時協議</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">売上目標の設定（第11条）</div>
+        <ul class="clause-list">
+          <li>年間・毎月の販売目標額・営業強化方針等を定めた<strong>年度事業計画（年1回）</strong>を策定</li>
+          <li>千房は計画達成に向け阪急阪神百貨店に協力し<strong>最善の努力</strong>を払う義務あり</li>
+          <li>未達の場合は協議のうえ売上挽回策を実施</li>
+          <li>一定期間を経ても業績が改善されない場合、阪急阪神百貨店は<strong>第5条の売場変更・閉鎖措置</strong>を実施でき、千房は異議申し立て不可</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼ セクション4：従業員・売場責任者 -->
+  <div class="section" id="s4">
+    <div class="section-header" onclick="toggleSection('s4')">
+      <span class="section-title">Ⅳ. 派遣従業員・売場責任者</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="subsection-title">派遣従業員の基本条件（別紙1）</div>
+        <table>
+          <tr><th>項目</th><th>内容</th></tr>
+          <tr><td>派遣人数</td><td><strong>5名</strong></td></tr>
+          <tr><td>勤務時間</td><td><strong>開店30分前〜閉店30分後</strong></td></tr>
+          <tr><td>繁忙期・土日祝の増員</td><td>あり</td></tr>
+          <tr><td>催事・イベント・店外催事の増員</td><td>あり</td></tr>
+        </table>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">派遣従業員の管理（第14条）</div>
+        <ul class="clause-list">
+          <li>千房は派遣従業員を派遣する際、<strong>事前に阪急阪神百貨店所定の手続により承認</strong>を受ける義務あり</li>
+          <li>阪急阪神百貨店は派遣従業員に対して服務規律・委託業務・店舗運営に関わる規則等の<strong>研修を実施</strong>（千房は同意）</li>
+          <li>千房は阪急阪神百貨店の規則等を派遣従業員に<strong>遵守させる義務</strong>あり</li>
+          <li>業務知識・経験・能力・マナー等が不足している場合、千房が教育を実施（<strong>教育費用は千房負担</strong>）</li>
+          <li><strong>労働関係法令上の責任は千房が負担</strong></li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">派遣従業員の交替（第14条4項）</div>
+        <ul class="clause-list">
+          <li><span class="clause-num">①</span>阪急阪神百貨店の規則等に違反したとき</li>
+          <li><span class="clause-num">②</span>業務知識等が不足していると認められたとき</li>
+          <li><span class="clause-num">③</span>その他委託業務に従事することが不適当と認められる正当な事由があるとき</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">売場責任者（取引条件契約書 第7条）</div>
+        <ul class="clause-list">
+          <li>千房は<strong>売場責任者および責任者代理</strong>を選任し、従事開始<strong>1ヶ月前</strong>までに阪急阪神百貨店所定の推薦状を提出</li>
+          <li>阪急阪神百貨店は事前に当該売場責任者と<strong>面談を実施</strong>（千房はこれに同意）</li>
+          <li>阪急阪神百貨店から千房への指示・命令・連絡・要請は<strong>売場責任者に対して</strong>行われる</li>
+          <li>売場責任者は顧客満足度向上・派遣従業員への指導・教育・阪急阪神百貨店担当者との情報共有に努める</li>
+          <li>必要に応じて阪急阪神百貨店が実施する<strong>朝・終礼・会議・研修等に出席</strong>（千房は事前同意）</li>
+          <li>能力不足と阪急阪神百貨店が認めた場合は<strong>交替を要請</strong>できる</li>
+          <li>千房が売場責任者を交替させる場合は<strong>少なくとも1ヶ月前</strong>に阪急阪神百貨店へ通知</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼ セクション5：費用負担 -->
+  <div class="section" id="s5">
+    <div class="section-header" onclick="toggleSection('s5')">
+      <span class="section-title">Ⅴ. 費用負担区分（諸経費）</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="alert"><strong>原則として委託業務に関わる費用はすべて千房負担（第13条）</strong><br>特段の定めがない限り、食材・飲食物・物品等の搬出入費用、従業員給与等はすべて千房が負担する。</div>
+      <div class="subsection">
+        <div class="subsection-title">基本的な費用負担（別紙4）</div>
+        <table>
+          <tr><th>項目</th><th>内容</th><th>負担者</th></tr>
+          <tr><td>従業員ロッカー使用料</td><td>月額1,000円/扉</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>スマートフォン使用料</td><td>月額3,500円＋通話料実費</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>食堂施設使用料</td><td>月額3,500円</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>クレジット等カード手数料</td><td>対象取扱高の2.5%まで</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>甲のFAX回線使用料</td><td>月額1,000円/回線</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>甲所有のFAX使用料</td><td>月額1,000円</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>甲のデータ回線（有線）</td><td>月額3,500円</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>甲のデータ回線（Wi-Fi）</td><td>月額1,500円＋通話料実費</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>自己データ回線（有線・Wi-Fi以外）</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>甲所有レジ（ドロアーあり）</td><td>月額5,000円（PC4台まで）・新規加入料50,000円</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>甲所有モバイル決済端末（ドロアーなし）</td><td>月額6,000円/台</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>情報提供料・事務手数料等</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>商品搬送費（検品場〜売場）</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>納品伝票代（買取仕入商品のみ）</td><td>1伝票150円</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>甲指定の制服代</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>電気代</td><td>単価×使用量</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>水道代</td><td>単価×使用量</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>ガス代</td><td>単価×使用量</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>販売用備品・消耗品</td><td>—</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>商品補正加工費用</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>承り商品配送費</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>衛生・商品検査費用</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>営業許可手数料</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>売場外倉庫使用料</td><td>月額○円/坪</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>什器器具レンタル料</td><td>月額10,000円/台</td><td><span class="badge badge-chibo">千房</span></td></tr>
+        </table>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">飲食特有の費用負担</div>
+        <table>
+          <tr><th>項目</th><th>内容</th><th>負担者</th></tr>
+          <tr><td>販売・保存設備使用料</td><td>—</td><td><span class="badge badge-both">甲または乙</span></td></tr>
+          <tr><td>販売・保存設備（千房持込時の運搬設置費用）</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>生ゴミ・魚アラ処理料</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>防虫・防鼠処理料</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>グリストラップ清浄費</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>グリスフィルター清浄費</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>廃棄物・塵芥処理料</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>空調フィルター清掃費等</td><td>実費相当額</td><td><span class="badge badge-hanshin">阪急阪神</span></td></tr>
+          <tr><td>排気ダクト・ダンパー清掃費等</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>排気フード清掃費等</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>排水主管定期通管費</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>売場清掃費</td><td>実費相当額</td><td><span class="badge badge-chibo">千房</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼ セクション6：内装・設備 -->
+  <div class="section" id="s6">
+    <div class="section-header" onclick="toggleSection('s6')">
+      <span class="section-title">Ⅵ. 内装・設備の資産区分・費用負担（別紙5）</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="alert"><strong>内装工事費（造作・什器・解体撤去処分費・仮設工事費・その他諸経費含む）はすべて千房負担。</strong></div>
+      <div class="subsection">
+        <div class="subsection-title">資産区分一覧</div>
+        <table>
+          <tr><th>カテゴリ</th><th>項目</th><th>引渡条件</th><th>資産区分</th><th>修繕費用</th><th>管理区分</th><th>原状回復</th></tr>
+          <tr><td rowspan="4">建築内装・什器</td><td>床</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>天井</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>柱</td><td>基本PBまで</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>壁（区画壁）</td><td>現状区画機能部分まで</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td rowspan="5">内装</td><td>単体什器</td><td>なし</td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>販売用備品</td><td>なし</td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>ショップ内サイン</td><td>なし</td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>間仕切り壁</td><td>なし</td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房（一部甲資産あり）</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>内装造作</td><td>なし</td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房（一部甲資産あり）</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td rowspan="4">電気設備</td><td>基本照明</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神（器具・管球類）</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>演出照明</td><td>なし</td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>内装照明</td><td>なし</td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td>電灯・コンセント / 動力工事</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td rowspan="2">空調設備</td><td>基本空調設備</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>追加空調設備</td><td>なし</td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td></tr>
+          <tr><td rowspan="7">防災設備</td><td>排気設備</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>自動火災報知設備</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>非常灯・誘導灯 / 非常放送</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>排煙設備</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>スプリンクラー</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>消火器</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>電話・FAX配線 / 百貨店共通放送設備</td><td>現状有姿</td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-hanshin">阪急阪神</span></td><td><span class="badge badge-none">なし</span></td></tr>
+          <tr><td>弱電設備</td><td>データ回線（電話設備外線）</td><td>なし</td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td><td><span class="badge badge-chibo">千房</span></td></tr>
+        </table>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">除却費用負担（契約終了時）</div>
+        <table>
+          <tr><th>パターン</th><th>内容</th></tr>
+          <tr>
+            <td><strong>千房の申し出または千房の責</strong>による終了（中途解約含む）</td>
+            <td>千房は<strong>阪急阪神百貨店資産の除却費用相当額を補填</strong></td>
+          </tr>
+          <tr>
+            <td><strong>阪急阪神百貨店の申し出または阪急阪神百貨店の責</strong>による終了</td>
+            <td>阪急阪神百貨店が必要と認めた場合に<strong>一部を千房に補填（協議）</strong>。ただし千房が資産の<strong>簿価証明書を提出</strong>することが条件</td>
+          </tr>
+          <tr>
+            <td>いずれの場合も</td>
+            <td>契約終了時に甲乙協議のうえ負担金額を確定し、<strong>支払方法等を定めた確認書を締結</strong></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼ セクション7：個人情報 -->
+  <div class="section" id="s7">
+    <div class="section-header" onclick="toggleSection('s7')">
+      <span class="section-title">Ⅶ. 個人情報の取り扱い（第3章 第16〜30条）</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="alert"><strong>個人情報関連規定は契約終了後も引き続き有効（第30条）</strong><br>かつ、甲乙間で別途合意した規定等に<strong>優先して適用</strong>される。</div>
+      <div class="subsection">
+        <div class="subsection-title">顧客情報の定義・利用権</div>
+        <ul class="clause-list">
+          <li>個人情報保護法（平成15年法律第57号）第2条第1項に定める情報を「個人情報」と定義</li>
+          <li>「顧客情報」とは顧客の個人情報およびお客様カード等に記載された情報</li>
+          <li>顧客情報の利用権は<strong>阪急阪神百貨店・千房双方に帰属</strong></li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">収集・利用のルール</div>
+        <ul class="clause-list">
+          <li>個人情報保護法・阪急阪神百貨店社内規則・本契約を遵守する義務あり</li>
+          <li>お客様カード等は<strong>事前に阪急阪神百貨店へ届け出</strong>が必要（変更時も同様）</li>
+          <li>収集時は顧客に利用目的を説明のうえ<strong>同意を取得する義務</strong>あり</li>
+          <li>利用は顧客の同意を得た<strong>目的の範囲内</strong>に限定</li>
+          <li>本件売場の店長（実質的売場管理者含む）が<strong>管理責任者</strong></li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">持ち出し・持ち込みルール</div>
+        <ul class="clause-list">
+          <li>顧客情報の店舗外への持ち出しは原則<strong>禁止</strong></li>
+          <li>千房の事業所への持ち出しは<strong>阪急阪神百貨店の事前許可</strong>が必要（個人宅への持ち出しは不可）</li>
+          <li>持ち出す場合は漏洩事故が発生しないよう<strong>安全性の高い方法</strong>を使用すること</li>
+          <li>千房の店舗外で収集した個人情報の持ち込みは、<strong>阪急阪神百貨店承認＋顧客本人同意</strong>がある場合のみ可</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">契約終了時の措置</div>
+        <ul class="clause-list">
+          <li>業務終了時、千房が収集した顧客情報は<strong>阪急阪神百貨店へ引き渡し</strong></li>
+          <li>事業所に持ち出した顧客情報は、千房の責任で廃棄し<strong>廃棄証明を提出</strong></li>
+          <li>派遣従業員の異動・派遣終了時も同様に適用</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">事故・損害賠償</div>
+        <ul class="clause-list">
+          <li>漏洩・不正使用等が発生した場合、甲乙が協力して原因調査・対応協議・速やかな解決を図る</li>
+          <li><strong>千房が損害賠償（社告費用・顧客へのお詫び料を含む）を負担</strong>（阪急阪神百貨店の具体的指示に起因する場合を除く）</li>
+          <li>千房は従業員（派遣従業員含む）に対する<strong>指導・監督責任</strong>を持ち、行為・結果について連帯責任を負う</li>
+          <li>阪急阪神百貨店は派遣従業員に個人情報取り扱いに関する<strong>誓約書の提出を求めることが可能</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼ セクション8：食品衛生・品質保証 -->
+  <div class="section" id="s8">
+    <div class="section-header" onclick="toggleSection('s8')">
+      <span class="section-title">Ⅷ. 食品衛生・品質保証・安全管理</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="subsection-title">食品衛生管理（取引条件契約書 第8条）</div>
+        <ul class="clause-list">
+          <li>食中毒事故を絶対に起こさないよう<strong>衛生管理に万全を期す義務</strong>あり</li>
+          <li><strong>自主管理記録</strong>を作成し、品質検査・抜き取り検査・施設検査等を実施し定期的に報告書を提出</li>
+          <li>阪急阪神百貨店が特に指定する飲食物・苦情が生じた飲食物については、<strong>千房費用負担</strong>により阪急阪神百貨店承認の検査機関による試験・調査・検査を受ける義務あり（検査用飲食物は無償提供）</li>
+          <li>派遣従業員の<strong>定期的な検便の実施</strong>と健康状態・衛生管理の維持（不適格者が出た場合は速やかに報告）</li>
+          <li>H2Oリテイリンググループによる「食」の品質・表示等に関わる情報共有・顧客への情報開示への<strong>可能な限りの協力義務</strong>あり</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">品質保証（第34条）</div>
+        <ul class="clause-list">
+          <li>原材料・品質・機能・表示等について<strong>関係法令および阪急阪神百貨店の品質管理基準を遵守</strong></li>
+          <li>知的財産権に関して<strong>第三者の権利を侵害していないこと</strong>を保証</li>
+          <li>本件サービスが取引契約上予定されている内容に<strong>適合していること</strong>を保証</li>
+          <li>違反が明らかになった場合・事故が発生し損害賠償請求を受けた場合は<strong>千房の責任・費用で解決</strong></li>
+          <li>検査証明書・産地証明書等の根拠資料を<strong>保有する義務</strong>あり（求められた場合は速やかに提出）</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">安全管理・損害保険（第32〜33条）</div>
+        <ul class="clause-list">
+          <li>千房は顧客・第三者・阪急阪神百貨店の生命・身体・財産に関わる事故を<strong>絶対に起こさないよう</strong>安全管理に万全を期す</li>
+          <li>契約期間中、阪急阪神百貨店承認の<strong>損害保険（生産物賠償責任保険含む）に加入義務</strong>あり（火災・盗難等の損害補填および顧客損害への備え）</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">苦情処理（取引条件契約書 第6条）</div>
+        <ul class="clause-list">
+          <li>阪急阪神百貨店が顧客から苦情を受けた場合、千房は<strong>阪急阪神百貨店の指示に従い解決に協力</strong></li>
+          <li>千房が直接苦情を受けた場合は<strong>速やかに阪急阪神百貨店へ報告</strong>し、その対応指示に従う</li>
+          <li>阪急阪神百貨店は顧客宅への訪問謝罪等を千房に要請できる（<strong>費用は千房負担</strong>）</li>
+          <li>阪急阪神百貨店が顧客へ損害賠償・対応費用を負担した場合は<strong>千房へ求償可能</strong>（阪急阪神百貨店の指示に起因する場合を除く）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼ セクション9：解約・解除・終了時 -->
+  <div class="section" id="s9">
+    <div class="section-header" onclick="toggleSection('s9')">
+      <span class="section-title">Ⅸ. 解約・解除・契約終了時の措置</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="subsection-title">期間内解約（第40条）</div>
+        <ul class="clause-list">
+          <li>事由を問わず<strong>3ヶ月前</strong>までに書面で申し入れることで中途解約可能（双方）</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">即時解除事由（第41条）</div>
+        <ul class="clause-list">
+          <li><span class="clause-num">①</span>本契約または個々の委託業務に関する取り決めの違反</li>
+          <li><span class="clause-num">②</span>差押・仮差押・仮処分・租税滞納処分、民事再生・会社更生・破産・競売の申し立て</li>
+          <li><span class="clause-num">③</span>手形または小切手の不渡り</li>
+          <li><span class="clause-num">④</span>営業停止・営業免許・営業登録の取り消し等の行政処分</li>
+          <li><span class="clause-num">⑤</span>会社の解散・資本の減少・営業中止または重大な組織変更</li>
+          <li><span class="clause-num">⑥</span>財産状態の悪化またはそのおそれ</li>
+          <li><span class="clause-num">⑦</span>資本構成の重大な変更等による経営主体の実質的変更</li>
+          <li><span class="clause-num">⑧</span>反社会的勢力への該当・関係・暴力的行為等</li>
+          <li><span class="clause-num">⑨</span>不正・不信行為による信頼関係の破綻</li>
+        </ul>
+        <p style="font-size:11px; color:var(--text-muted); margin-top:6px;">※ 上記事由に該当した場合、相手方に対する債務について<strong>当然に期限の利益を喪失</strong>し、相殺を求められた場合は直ちに応じる義務あり。</p>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">委託業務終了時の措置（第15条）</div>
+        <ul class="clause-list">
+          <li>阪急阪神百貨店から貸与された内装設備・什器・備品等を<strong>全て返還</strong></li>
+          <li>千房自身の什器・備品等一切を<strong>千房費用で搬出</strong></li>
+          <li>期日後も残置されているものは千房が所有権を放棄したものとみなし、阪急阪神百貨店が廃棄処分可能（処分費用は千房負担）</li>
+          <li><strong>立退料・営業補償等の請求は一切不可</strong></li>
+          <li>阪急阪神百貨店から貸与されたネーム（名札）等は直ちに返還</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ▼ セクション10：一般条項 -->
+  <div class="section" id="s10">
+    <div class="section-header" onclick="toggleSection('s10')">
+      <span class="section-title">Ⅹ. 一般条項・その他</span>
+      <span class="section-toggle">▾</span>
+    </div>
+    <div class="section-body">
+      <div class="subsection">
+        <div class="subsection-title">禁止行為（第37条）</div>
+        <ul class="clause-list">
+          <li>阪急阪神百貨店に対する債権を第三者に<strong>譲渡・担保提供</strong>すること（書面承諾なく）</li>
+          <li>委託業務を第三者に<strong>再委託・代理・代行</strong>させること（書面承諾なく）</li>
+          <li>阪急阪神百貨店の商号・商標を使用して、阪急阪神百貨店の信用を利用した<strong>手形行為・借入等</strong>（書面承諾なく）</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">登記事項等の変更通知（第38条）</div>
+        <ul class="clause-list">
+          <li>以下の変更が生じた場合、速やかに書面で阪急阪神百貨店へ通知義務あり：住所・商号・代表者・営業目的等の商業登記事項 / 代表取締役の届出印鑑 / 資本構成の重大な変更 / 銀行口座・電話番号等</li>
+          <li>登記事項変更時は<strong>「履歴事項全部証明書」</strong>、印鑑変更時は<strong>「代表取締役の印鑑証明書」</strong>を提出</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">守秘義務（第36条・取引条件第11条）</div>
+        <ul class="clause-list">
+          <li>本契約に関して知り得た相手方の業務上の秘密は、<strong>契約期間中はもとより契約終了後も</strong>第三者への漏洩禁止</li>
+          <li>相手方の承認なく<strong>本契約の内容を第三者に開示・漏洩することは禁止</strong></li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">不可抗力・損害賠償・管轄裁判所</div>
+        <ul class="clause-list">
+          <li>天災地変その他の不可抗力により履行不能となった場合、<strong>双方とも免責</strong>（第31条）</li>
+          <li>本契約違反により相手方に損害が生じた場合は<strong>損害賠償義務を負う</strong>（第35条）</li>
+          <li>争いが生じたときは、阪急阪神百貨店の本店所在地（大阪市北区）を管轄する<strong>簡易裁判所・地方裁判所が第一審の専属的合意管轄</strong>（第42条）</li>
+          <li>貼付印紙代等の契約書作成費用は<strong>甲乙折半</strong>（第43条）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>千房ホールディングス株式会社 営業推進本部｜阪神梅田本店 チボウズキッチン 営業委託契約まとめ</footer>
+
+<script>
+  function toggleSection(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('collapsed');
+  }
+
+  function doSearch() {
+    const raw = document.getElementById('searchInput').value;
+    const q = raw.trim();
+
+    // ハイライトをすべてリセット
+    document.querySelectorAll('mark').forEach(m => {
+      const parent = m.parentNode;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+
+    // セクションをすべて表示に戻す
+    document.querySelectorAll('.section').forEach(s => {
+      s.classList.remove('hidden');
+      s.classList.remove('collapsed');
+    });
+
+    if (!q) {
+      document.getElementById('searchCount').textContent = '';
+      return;
+    }
+
+    // 大文字小文字・全半角を気にせず検索
+    const regex = new RegExp(escapeRegex(q), 'gi');
+    let totalMatches = 0;
+
+    document.querySelectorAll('.section').forEach(section => {
+      const body = section.querySelector('.section-body');
+      const count = highlightInElement(body, regex);
+      if (count === 0) {
+        section.classList.add('hidden');
+      } else {
+        totalMatches += count;
+      }
+    });
+
+    document.getElementById('searchCount').textContent =
+      totalMatches > 0 ? `${totalMatches}件ヒット` : '0件';
+  }
+
+  function highlightInElement(el, regex) {
+    if (!el) return 0;
+    let count = 0;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    const nodes = [];
+    let node;
+    while ((node = walker.nextNode())) nodes.push(node);
+
+    nodes.forEach(textNode => {
+      if (!textNode.textContent.match(regex)) return;
+      const frag = document.createDocumentFragment();
+      let lastIdx = 0;
+      let m;
+      regex.lastIndex = 0;
+      const text = textNode.textContent;
+      while ((m = regex.exec(text)) !== null) {
+        frag.appendChild(document.createTextNode(text.slice(lastIdx, m.index)));
+        const mark = document.createElement('mark');
+        mark.textContent = m[0];
+        frag.appendChild(mark);
+        lastIdx = m.index + m[0].length;
+        count++;
+      }
+      frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+    return count;
+  }
+
+  function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    doSearch();
+  }
+
+  // Enterキーでも検索
+  document.getElementById('searchInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doSearch();
+  });
+</script>
+</body>
+</html>
